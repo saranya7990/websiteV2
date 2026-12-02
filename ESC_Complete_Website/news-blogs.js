@@ -220,6 +220,12 @@
     applyFilter("all");
   });
 
+  // Open with a filter pre-selected, e.g. news-and-blogs.html?filter=industry (used by the main menu)
+  const requestedFilter = (new URLSearchParams(window.location.search).get("filter") || "").toLowerCase();
+  if (requestedFilter && Array.from(filterButtons).some(btn => btn.dataset.filter === requestedFilter)) {
+    applyFilter(requestedFilter);
+  }
+
   // --- 2. ARTICLE MODAL DIALOG ---
   const modal = document.getElementById("articleModal");
   const modalContent = document.getElementById("articleModalContent");
