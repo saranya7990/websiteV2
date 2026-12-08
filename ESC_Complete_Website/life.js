@@ -1,13 +1,12 @@
-// Life at ESC: category explorer with a photo "burst" collage and a lightbox.
+// Life at ESC: section explorer (previous/next arrows) with a photo "burst" collage and a lightbox.
 // Photos sit stacked at the centre of the stage; the active category's photos
 // spread out (staggered) into a collage. Switching gathers them back first.
 (function () {
   var root = document.getElementById('life-explorer');
   if (!root) return;
-  var tabs = Array.prototype.slice.call(root.querySelectorAll('.life-tab'));
   var texts = Array.prototype.slice.call(root.querySelectorAll('.life-text'));
   var sets = Array.prototype.slice.call(root.querySelectorAll('.life-set'));
-  var keys = tabs.map(function (t) { return t.dataset.cat; });
+  var keys = texts.map(function (t) { return t.dataset.cat; });
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   var current = -1, busy = null;
 
@@ -17,20 +16,13 @@
     return 420 + (set.querySelectorAll('.life-photo').length - 1) * 60;
   }
 
-  function show(index, focusTab) {
+  function show(index) {
     index = (index + keys.length) % keys.length;
     if (index === current) return;
     var key = keys[index];
     var oldSet = current >= 0 ? byKey(sets, keys[current]) : null;
     current = index;
 
-    tabs.forEach(function (t, i) {
-      var on = i === index;
-      t.classList.toggle('is-active', on);
-      t.setAttribute('aria-selected', String(on));
-      t.tabIndex = on ? 0 : -1;
-      if (on && focusTab) t.focus();
-    });
     texts.forEach(function (el) {
       var on = el.dataset.cat === key;
       el.classList.toggle('is-active', on);
@@ -56,20 +48,11 @@
     }, delay);
   }
 
-  tabs.forEach(function (t, i) {
-    t.addEventListener('click', function () {
-      show(i);
-      history.replaceState(null, '', '#' + keys[i]);
-    });
-    t.addEventListener('keydown', function (e) {
-      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
-        e.preventDefault();
-        show(current + (e.key === 'ArrowRight' ? 1 : -1), true);
-      }
-    });
-  });
   root.querySelectorAll('.life-arrow').forEach(function (b) {
-    b.addEventListener('click', function () { show(current + Number(b.dataset.dir)); });
+    b.addEventListener('click', function () {
+      show(current + Number(b.dataset.dir));
+      history.replaceState(null, '', '#' + keys[current]);
+    });
   });
 
   // Links like life-at-esc.html#global-exposure (header menu) open that category

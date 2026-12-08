@@ -2,8 +2,8 @@
   // Articles Data Store for Modal View
   const articlesData = {
     iso27001: {
-      tag: "Company News",
-      tagDe: "Unternehmens-News",
+      tag: "News · Certification",
+      tagDe: "News · Zertifizierung",
       date: "Nov 20, 2026",
       dateDe: "20. Nov 2026",
       title: "ESC Achieves ISO/IEC 27001:2022 Certification",
@@ -37,8 +37,8 @@
       `
     },
     hackathon: {
-      tag: "News · Company",
-      tagDe: "News · Unternehmen",
+      tag: "News · Event",
+      tagDe: "News · Event",
       date: "Nov 12, 2026",
       dateDe: "12. Nov 2026",
       title: "ESC Participates in Generative AI & Agentic AI Hackathon",
@@ -72,8 +72,10 @@
       `
     },
     "sap-ai": {
-      tag: "Blog · SAP",
-      tagDe: "Blog · SAP",
+      tag: "Company Insights · SAP & AI",
+      tagDe: "Company Insights · SAP & KI",
+      author: "Author to be added",
+      authorDe: "Autor wird ergänzt",
       date: "Oct 28, 2026",
       dateDe: "28. Okt 2026",
       title: "Integrating AI into SAP Business Workflows",
@@ -107,8 +109,10 @@
       `
     },
     "ai-utilities": {
-      tag: "Blog · Technology",
-      tagDe: "Blog · Technologie",
+      tag: "Company Insights · AI & Automation",
+      tagDe: "Company Insights · KI & Automatisierung",
+      author: "Author to be added",
+      authorDe: "Autor wird ergänzt",
       date: "Oct 15, 2026",
       dateDe: "15. Okt 2026",
       title: "How AI Is Transforming Utility Operations",
@@ -143,88 +147,17 @@
     }
   };
 
-  // --- 1. CATEGORY FILTERING ---
-  const filterButtons = document.querySelectorAll(".news-filter-btn");
+  // Sample articles (news-samples.js) share the same "Read more" dialog
+  Object.assign(articlesData, window.ESC_SAMPLE_ARTICLES || {});
+
+  // --- 1. FEATURED ARTICLE ---
+  // The featured (latest) article sits above the grid; drop any duplicate of it from the grid.
   const featuredCard = document.querySelector(".featured-news-card");
-  const noResultsMsg = document.getElementById("noResultsMsg");
-  const btnResetFilter = document.getElementById("btnResetFilter");
-
-  // The featured (latest) item is always shown above the filters and is never
-  // filtered. If the same article also appears in the grid, drop that duplicate.
   const featuredArticleId = featuredCard?.querySelector(".modal-open-btn")?.dataset.article;
-  const articleCards = Array.from(document.querySelectorAll(".news-article-card")).filter(card => {
+  document.querySelectorAll(".news-article-card").forEach(card => {
     const cardId = card.querySelector(".modal-open-btn")?.dataset.article;
-    if (featuredArticleId && cardId === featuredArticleId) {
-      card.remove();
-      return false;
-    }
-    return true;
+    if (featuredArticleId && cardId === featuredArticleId) card.remove();
   });
-
-  function applyFilter(category) {
-    category = category.toLowerCase().trim();
-
-    // Update active filter button styling
-    filterButtons.forEach(btn => {
-      btn.classList.toggle("active", btn.dataset.filter === category);
-    });
-
-    let visibleCardsCount = 0;
-
-    // Filter Grid Cards only (the featured card stays visible for every filter)
-    articleCards.forEach(card => {
-      const type = (card.dataset.type || "").toLowerCase();
-      const cat = (card.dataset.category || "").toLowerCase();
-      const tags = (card.dataset.tags || "").toLowerCase().split(" ");
-
-      let match = false;
-      if (category === "all") {
-        match = true;
-      } else if (category === "news" && type === "news") {
-        match = true;
-      } else if (category === "blogs" && type === "blogs") {
-        match = true;
-      } else if (cat === category) {
-        match = true;
-      } else if (tags.includes(category)) {
-        match = true;
-      }
-
-      if (match) {
-        card.style.display = "";
-        setTimeout(() => { card.style.opacity = "1"; }, 10);
-        visibleCardsCount++;
-      } else {
-        card.style.display = "none";
-        card.style.opacity = "0";
-      }
-    });
-
-    // Check if any card is visible
-    if (noResultsMsg) {
-      if (visibleCardsCount === 0) {
-        noResultsMsg.style.display = "block";
-      } else {
-        noResultsMsg.style.display = "none";
-      }
-    }
-  }
-
-  filterButtons.forEach(btn => {
-    btn.addEventListener("click", () => {
-      applyFilter(btn.dataset.filter);
-    });
-  });
-
-  btnResetFilter?.addEventListener("click", () => {
-    applyFilter("all");
-  });
-
-  // Open with a filter pre-selected, e.g. news-and-blogs.html?filter=industry (used by the main menu)
-  const requestedFilter = (new URLSearchParams(window.location.search).get("filter") || "").toLowerCase();
-  if (requestedFilter && Array.from(filterButtons).some(btn => btn.dataset.filter === requestedFilter)) {
-    applyFilter(requestedFilter);
-  }
 
   // --- 2. ARTICLE MODAL DIALOG ---
   const modal = document.getElementById("articleModal");
@@ -245,6 +178,7 @@
     const date = isDe ? data.dateDe : data.date;
     const title = isDe ? data.titleDe : data.title;
     const body = isDe ? data.bodyHtmlDe : data.bodyHtmlEn;
+    const author = data.author ? (isDe ? data.authorDe : data.author) : "";
 
     modalContent.innerHTML = `
       <div class="modal-article-header">
@@ -252,16 +186,15 @@
         <span class="modal-date">📅 ${date}</span>
       </div>
       <h2 class="modal-title">${title}</h2>
+      ${author ? `<p class="modal-author">${isDe ? "Von" : "By"} <span class="is-placeholder">${author}</span></p>` : ""}
       <div class="modal-banner-img-wrap">
         <img src="${data.image}" alt="${title}" class="modal-banner-img" />
       </div>
       <div class="modal-article-prose">
         ${body}
       </div>
-      <div class="modal-footer-actions">
-        <a href="contact.html" class="btn-modal-contact" data-en="Contact ESC Team →" data-de="ESC Team kontaktieren →">${isDe ? "ESC Team kontaktieren →" : "Contact ESC Team →"}</a>
-      </div>
     `;
+    modalContent.scrollTop = 0;
 
     if (!modal.open) modal.showModal();
     document.body.style.overflow = "hidden";
@@ -289,7 +222,7 @@
     document.body.style.overflow = "";
   });
 
-  // Open a specific article when linked as news-and-blogs.html?article=<id>
+  // Open a specific article when linked as news.html?article=<id> or insights.html?article=<id>
   const linkedArticle = new URLSearchParams(window.location.search).get("article");
   if (linkedArticle && articlesData[linkedArticle]) {
     openArticleModal(linkedArticle);
