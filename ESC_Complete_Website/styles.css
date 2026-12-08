@@ -3257,3 +3257,8 @@ footer{background:var(--maroon-dark)!important;color:#fff}
 .contact-hero h1{font-size:clamp(36px,3.8vw,56px);margin:0 0 12px;letter-spacing:-1.2px}
 .contact-hero p{margin:0}
 @media(max-width:700px){.contact-hero{padding:32px 22px 36px}}
+
+/* Home hero: ISO badge links to the Data Protection page */
+a.iso{color:var(--ink);text-decoration:none;cursor:pointer;transition:transform .2s ease,box-shadow .2s ease}
+a.iso:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(0,0,0,.22)}
+a.iso:focus-visible{outline:3px solid #fff;outline-offset:3px}
