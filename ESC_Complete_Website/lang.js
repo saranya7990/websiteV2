@@ -1,6 +1,7 @@
 // Shared EN/DE helper, loaded after each page's own script.
 // - Remembers the chosen language so every page opens in it.
-// - Translates form placeholders (data-en-placeholder / data-de-placeholder).
+// - Translates form placeholders (data-en-placeholder / data-de-placeholder)
+//   and image alt texts (data-en-alt / data-de-alt).
 // Each page's own [data-lang] handler still does the text switching.
 (function () {
   var KEY = 'escLang';
@@ -14,6 +15,9 @@
   function applyPlaceholders(lang) {
     document.querySelectorAll('[data-en-placeholder][data-de-placeholder]').forEach(function (el) {
       el.placeholder = el.getAttribute('data-' + lang + '-placeholder');
+    });
+    document.querySelectorAll('[data-en-alt][data-de-alt]').forEach(function (el) {
+      el.alt = el.getAttribute('data-' + lang + '-alt');
     });
   }
 

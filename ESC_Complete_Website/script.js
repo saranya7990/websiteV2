@@ -41,3 +41,18 @@ if(!("IntersectionObserver" in window)||window.matchMedia("(prefers-reduced-moti
 const run=()=>{const t0=performance.now(),dur=2000;const step=now=>{const p=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-p,3);nums.forEach(el=>show(el,Math.round(+el.dataset.count*e)));if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
 const io=new IntersectionObserver(entries=>{if(entries.some(en=>en.isIntersecting)){io.disconnect();run()}},{threshold:.4});
 io.observe(nums[0].closest(".stats"))})();
+
+// Home "Latest from ESC": duplicate the cards once so the right-to-left scroll loops without a gap.
+(function () {
+  var track = document.querySelector('.news-marquee .news-track');
+  if (!track) return;
+  var cards = Array.prototype.slice.call(track.children);
+  cards.forEach(function (card) {
+    var copy = card.cloneNode(true);
+    copy.setAttribute('aria-hidden', 'true');
+    copy.querySelectorAll('a').forEach(function (a) { a.setAttribute('tabindex', '-1'); });
+    track.appendChild(copy);
+  });
+  // about 8 seconds per card keeps the speed slow and the same whatever the number of articles
+  track.style.setProperty('--news-duration', (cards.length * 8) + 's');
+})();

@@ -3,7 +3,6 @@
   var links = Array.prototype.slice.call(document.querySelectorAll('.dp-toc a[data-target]'));
   var sections = links.map(function (a) { return document.getElementById(a.dataset.target); }).filter(Boolean);
   if (!sections.length) return;
-  var header = document.querySelector('.site-header');
 
   function setActive(id) {
     links.forEach(function (a) {
@@ -13,7 +12,7 @@
     });
   }
   function onScroll() {
-    var line = (header ? header.offsetHeight : 0) + 90;
+    var line = 120;
     var current = sections[0];
     sections.forEach(function (s) { if (s.getBoundingClientRect().top <= line) current = s; });
     if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = sections[sections.length - 1];

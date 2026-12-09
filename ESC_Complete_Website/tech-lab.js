@@ -7,17 +7,13 @@
   var pills = Array.prototype.slice.call(bar.querySelectorAll('.tl-pill'));
   var sections = pills.map(function (p) { return document.getElementById(p.dataset.target); }).filter(Boolean);
   if (!sections.length) return;
-  var header = document.querySelector('.site-header');
   var ids = sections.map(function (s) { return s.id; });
   var current = null;
 
-  function headerHeight() { return header ? header.offsetHeight : 0; }
-  function setOffset() { bar.style.top = headerHeight() + 'px'; }
-
-  // Bring the top of the content back into view, but never scroll past the pills.
+  // After switching tabs below the pills, bring the pills (and the new tab) back into view.
   function resetView() {
-    var stuckAt = bar.getBoundingClientRect().top + window.scrollY - headerHeight();
-    if (window.scrollY > stuckAt) window.scrollTo(0, Math.max(0, stuckAt));
+    var barTop = bar.getBoundingClientRect().top + window.scrollY;
+    if (window.scrollY > barTop) window.scrollTo(0, Math.max(0, barTop));
   }
 
   function show(id, opts) {
@@ -69,8 +65,6 @@
     if (ids.indexOf(id) !== -1) show(id, { reset: true });
   });
 
-  setOffset();
-  window.addEventListener('resize', setOffset);
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   show(fromHash());
   window.scrollTo(0, 0);

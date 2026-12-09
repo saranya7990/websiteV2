@@ -1,7 +1,364 @@
-// Case study content for case-study.html (Technology & Innovation Lab).
-// Status values marked "To be confirmed" still need confirming by ESC.
+// Technology & Innovation Lab content: R&D projects and case studies.
+// Listings on innovation.html (tl-grid.js) and detail pages (case-study.js) are built from this file.
+// "date" is the project month as "YYYY-MM"; leave it empty until confirmed. Newest projects are listed first.
+// Case study status values marked "To be confirmed" still need confirming by ESC.
+window.ESC_RD_PROJECTS = {
+ "stadtwerke-assistant": {
+  "date": "",
+  "thumb": "assets/rd-stadtwerke-assistant.jpg",
+  "img": "assets/rd-stadtwerke-assistant@2x.jpg",
+  "title": [
+   "Stadtwerke X Smart Assistant",
+   "Stadtwerke X Smart Assistant"
+  ],
+  "cat": [
+   "DEPLOYED · GERMANY",
+   "IM EINSATZ · DEUTSCHLAND"
+  ],
+  "desc": [
+   "A natural language assistant for water and gas infrastructure in Germany. Users can ask questions by voice or text and receive answers, map visualizations and downloadable spreadsheets.",
+   "Ein Sprachassistent für Wasser- und Gasinfrastruktur in Deutschland. Fragen per Sprache oder Text liefern Antworten, Kartenvisualisierungen und herunterladbare Tabellen."
+  ],
+  "features": [
+   [
+    "Voice & Text Input",
+    "Sprach- & Texteingabe"
+   ],
+   [
+    "GIS Map Layers",
+    "GIS-Kartenebenen"
+   ],
+   [
+    "Spreadsheet Export",
+    "Tabellen-Export"
+   ],
+   [
+    "Telemetry Dashboard",
+    "Telemetrie-Dashboard"
+   ]
+  ]
+ },
+ "community-connect": {
+  "date": "",
+  "thumb": "assets/rd-community-connect.jpg",
+  "img": "assets/rd-community-connect@2x.jpg",
+  "title": [
+   "Community Connect — AI for Society",
+   "Community Connect — KI für die Gesellschaft"
+  ],
+  "cat": [
+   "HACKATHON · AGENTIC AI",
+   "HACKATHON · AGENTIC AI"
+  ],
+  "desc": [
+   "An AI-powered platform developed during a Generative AI and Agentic AI Hackathon to connect local community members with skilled household workers nearby.",
+   "Eine KI-Plattform, entstanden auf einem Generative-AI- und Agentic-AI-Hackathon, die lokale Gemeindemitglieder mit qualifizierten Haushaltskräften in der Nähe verbindet."
+  ],
+  "features": [
+   [
+    "Agentic Workflows",
+    "Agenten-Workflows"
+   ],
+   [
+    "Community Matching",
+    "Community-Matching"
+   ],
+   [
+    "Worker Discovery",
+    "Fachkräfte-Suche"
+   ],
+   [
+    "Impact Analytics",
+    "Wirkungsanalysen"
+   ]
+  ]
+ },
+ "ida-document-ai": {
+  "date": "",
+  "thumb": "assets/rd-intelligent-doc-ai.jpg",
+  "img": "assets/rd-intelligent-doc-ai@2x.jpg",
+  "title": [
+   "IDA — Intelligent Document AI",
+   "IDA — Intelligente Dokumenten-KI"
+  ],
+  "cat": [
+   "INTERNAL PLATFORM · RAG ENGINE",
+   "INTERNE PLATTFORM · RAG ENGINE"
+  ],
+  "desc": [
+   "An internal AI platform that lets employees upload company documents, including PDFs, Word files and scanned images, and retrieve information through natural language queries with precise source references.",
+   "Eine interne KI-Plattform, auf die Mitarbeitende Unternehmensdokumente wie PDFs, Word-Dateien und Scans hochladen und Informationen per natürlicher Sprache mit exakten Quellenangaben abrufen."
+  ],
+  "features": [
+   [
+    "Multi-Format Ingestion",
+    "Multi-Format-Erfassung"
+   ],
+   [
+    "Vector Search (RAG)",
+    "Vektorsuche (RAG)"
+   ],
+   [
+    "Exact Page Citations",
+    "Exakte Seitenzitate"
+   ],
+   [
+    "Private Enterprise Corpus",
+    "Privater Unternehmenskorpus"
+   ]
+  ]
+ },
+ "utility-bill-processing": {
+  "date": "",
+  "thumb": "assets/rd-utility-bill-processing.jpg",
+  "img": "assets/rd-utility-bill-processing.jpg",
+  "title": [
+   "Agentic Automation: Utility Bill Processing",
+   "Agentische Automatisierung: Verarbeitung von Versorgerrechnungen"
+  ],
+  "cat": [
+   "INTELLIGENT AUTOMATION & AI",
+   "INTELLIGENTE AUTOMATISIERUNG & KI"
+  ],
+  "desc": [
+   "An intelligent document processing solution developed using UiPath Document Understanding to automatically extract relevant information from PDF utility bills, reducing manual data entry and improving data accuracy.",
+   "Eine intelligente Dokumentenverarbeitung auf Basis von UiPath Document Understanding, die relevante Informationen automatisch aus Versorgerrechnungen im PDF-Format extrahiert – für weniger manuelle Dateneingabe und eine höhere Datengenauigkeit."
+  ],
+  "features": [
+   [
+    "AI-Powered Document Processing",
+    "KI-gestützte Dokumentenverarbeitung"
+   ],
+   [
+    "Automated Data Extraction",
+    "Automatisierte Datenextraktion"
+   ],
+   [
+    "Document Classification",
+    "Dokumentenklassifizierung"
+   ],
+   [
+    "UiPath Autopilot-Assisted Optimization",
+    "Optimierung mit UiPath Autopilot"
+   ]
+  ]
+ },
+ "grid-stoerungsmanager": {
+  "date": "",
+  "thumb": "assets/case-study-grid-management.jpg",
+  "img": "assets/case-study-grid-management.jpg",
+  "title": [
+   "Smart Grid-Störungsmanager",
+   "Smart Grid-Störungsmanager"
+  ],
+  "cat": [
+   "AI-POWERED GRID MANAGEMENT",
+   "KI-GESTÜTZTES NETZMANAGEMENT"
+  ],
+  "desc": [
+   "An intelligent grid incident resolution assistant designed to analyse technical alarms, identify potential causes, recommend repair procedures and assist utility operators with incident documentation.",
+   "Ein intelligenter Assistent zur Behebung von Netzstörungen, der technische Alarme analysiert, mögliche Ursachen identifiziert, Reparaturmaßnahmen empfiehlt und Netzbetreiber bei der Störungsdokumentation unterstützt."
+  ],
+  "features": [
+   [
+    "Intelligent Alarm Grouping",
+    "Intelligente Alarmgruppierung"
+   ],
+   [
+    "Root Cause Analysis",
+    "Ursachenanalyse"
+   ],
+   [
+    "Repair & Safety Recommendations",
+    "Reparatur- & Sicherheitsempfehlungen"
+   ],
+   [
+    "Automated Incident Reporting",
+    "Automatisierte Störungsberichte"
+   ]
+  ]
+ },
+ "zaehlerstandverwaltung": {
+  "date": "",
+  "thumb": "assets/case-study-smart-meter.jpg",
+  "img": "assets/case-study-smart-meter.jpg",
+  "title": [
+   "Zählerstandverwaltung",
+   "Zählerstandverwaltung"
+  ],
+  "cat": [
+   "AI-ENABLED METER READING & BILLING",
+   "KI-GESTÜTZTE ZÄHLERABLESUNG & ABRECHNUNG"
+  ],
+  "desc": [
+   "A mobile-friendly utility platform designed to improve meter reading accuracy and billing transparency through AI-powered image recognition, automated validation and intelligent billing assistance.",
+   "Eine mobilfreundliche Plattform für Versorger, die mit KI-gestützter Bilderkennung, automatischer Validierung und intelligenter Abrechnungsunterstützung die Genauigkeit der Zählerablesung und die Transparenz der Abrechnung verbessert."
+  ],
+  "features": [
+   [
+    "Photo-Based Meter Reading",
+    "Fotobasierte Zählerablesung"
+   ],
+   [
+    "Intelligent Anomaly Detection",
+    "Intelligente Anomalieerkennung"
+   ],
+   [
+    "AI Billing Assistant",
+    "KI-Abrechnungsassistent"
+   ],
+   [
+    "Offline Data Collection",
+    "Offline-Datenerfassung"
+   ]
+  ]
+ },
+ "netzwaechter-ai": {
+  "date": "",
+  "thumb": "assets/case-study-netzwachter.jpg",
+  "img": "assets/case-study-netzwachter.jpg",
+  "title": [
+   "NetzWächter AI",
+   "NetzWächter AI"
+  ],
+  "cat": [
+   "PREDICTIVE ANALYTICS & DIGITAL TWINS",
+   "PREDICTIVE ANALYTICS & DIGITALE ZWILLINGE"
+  ],
+  "desc": [
+   "An AI-driven grid monitoring solution designed to identify potential network failures, classify incidents and support predictive maintenance using machine learning and digital twin technology.",
+   "Eine KI-gestützte Netzüberwachung, die mithilfe von maschinellem Lernen und Digital-Twin-Technologie potenzielle Netzausfälle erkennt, Störungen klassifiziert und die vorausschauende Wartung unterstützt."
+  ],
+  "features": [
+   [
+    "Predictive Failure Detection",
+    "Vorausschauende Ausfallerkennung"
+   ],
+   [
+    "Intelligent Incident Classification",
+    "Intelligente Störungsklassifizierung"
+   ],
+   [
+    "Digital Twin Simulation",
+    "Digital-Twin-Simulation"
+   ],
+   [
+    "Proactive Maintenance Support",
+    "Unterstützung proaktiver Wartung"
+   ]
+  ]
+ },
+ "price-forecasting": {
+  "date": "",
+  "thumb": "assets/case-study-price-forecasting.jpg",
+  "img": "assets/case-study-price-forecasting.jpg",
+  "title": [
+   "Electricity Price Forecasting",
+   "Strompreisprognose"
+  ],
+  "cat": [
+   "MACHINE LEARNING & PREDICTIVE ANALYTICS",
+   "MASCHINELLES LERNEN & PREDICTIVE ANALYTICS"
+  ],
+  "desc": [
+   "An automated forecasting system for the German-Luxembourg electricity market that generates day-ahead electricity price predictions using market data, feature engineering and machine learning.",
+   "Ein automatisiertes Prognosesystem für den deutsch-luxemburgischen Strommarkt, das mithilfe von Marktdaten, Feature Engineering und maschinellem Lernen Day-Ahead-Strompreisprognosen erstellt."
+  ],
+  "features": [
+   [
+    "96 Daily Price Predictions",
+    "96 tägliche Preisprognosen"
+   ],
+   [
+    "Automated ENTSO-E Data Collection",
+    "Automatisierte ENTSO-E-Datenerfassung"
+   ],
+   [
+    "Intelligent Data Correction",
+    "Intelligente Datenkorrektur"
+   ],
+   [
+    "Power BI Visualization",
+    "Visualisierung mit Power BI"
+   ]
+  ]
+ },
+ "smart-meter-portal": {
+  "date": "",
+  "thumb": "assets/rd-customer-portal.jpg",
+  "img": "assets/rd-customer-portal.jpg",
+  "title": [
+   "Smart Meter Reading & Customer Portal",
+   "Smarte Zählerablesung & Kundenportal"
+  ],
+  "cat": [
+   "AI-POWERED UTILITY CUSTOMER SOLUTIONS",
+   "KI-GESTÜTZTE KUNDENLÖSUNGEN FÜR VERSORGER"
+  ],
+  "desc": [
+   "A digital self-service platform that enables utility customers to submit meter readings, monitor consumption patterns and access AI-powered billing assistance.",
+   "Eine digitale Self-Service-Plattform, über die Kundinnen und Kunden von Versorgern Zählerstände übermitteln, ihr Verbrauchsverhalten verfolgen und KI-gestützte Hilfe zur Abrechnung nutzen können."
+  ],
+  "features": [
+   [
+    "OCR-Based Meter Reading",
+    "OCR-basierte Zählerablesung"
+   ],
+   [
+    "Consumption Analytics",
+    "Verbrauchsanalysen"
+   ],
+   [
+    "AI Customer Support",
+    "KI-Kundensupport"
+   ],
+   [
+    "Centralized Administration",
+    "Zentrale Verwaltung"
+   ]
+  ]
+ },
+ "spatial-digital-twins": {
+  "date": "",
+  "thumb": "assets/case-study-digital-twin.jpg",
+  "img": "assets/case-study-digital-twin.jpg",
+  "title": [
+   "Spatial Digital Twins",
+   "Räumliche digitale Zwillinge"
+  ],
+  "cat": [
+   "GIS & INFRASTRUCTURE INTELLIGENCE",
+   "GIS & INFRASTRUKTUR-INTELLIGENZ"
+  ],
+  "desc": [
+   "A spatial mapping solution designed to identify missing grid assets, calculate real-world routes and estimate cable installation distances, supporting infrastructure planning.",
+   "Eine räumliche Kartierungslösung, die fehlende Netzanlagen identifiziert, reale Routen berechnet und Kabelverlegedistanzen schätzt – zur Unterstützung der Infrastrukturplanung."
+  ],
+  "features": [
+   [
+    "Automated Missing Asset Mapping",
+    "Automatische Kartierung fehlender Anlagen"
+   ],
+   [
+    "GIS-Based Visualization",
+    "GIS-basierte Visualisierung"
+   ],
+   [
+    "Intelligent Route Calculation",
+    "Intelligente Routenberechnung"
+   ],
+   [
+    "Cable Distance Estimation",
+    "Schätzung von Kabeldistanzen"
+   ]
+  ]
+ }
+};
+
 window.ESC_CASE_STUDIES = {
  "it-service-app": {
+  "date": "",
+  "thumb": "assets/service-appdev.jpg",
   "num": "01",
   "cat": [
    "Internal Innovation",
@@ -60,6 +417,8 @@ window.ESC_CASE_STUDIES = {
   ]
  },
  "hcm-rpa": {
+  "date": "",
+  "thumb": "assets/career-team-reference.jpg",
   "num": "02",
   "cat": [
    "Client Solution",
@@ -119,6 +478,8 @@ window.ESC_CASE_STUDIES = {
   ]
  },
  "bi-global-reporting": {
+  "date": "",
+  "thumb": "assets/case-study-price-forecasting.jpg",
   "num": "03",
   "cat": [
    "Client Solution",
@@ -176,6 +537,8 @@ window.ESC_CASE_STUDIES = {
   ]
  },
  "automation-qa": {
+  "date": "",
+  "thumb": "assets/case-study-meter-validation.jpg",
   "num": "04",
   "cat": [
    "Client Solution",
@@ -234,6 +597,8 @@ window.ESC_CASE_STUDIES = {
   ]
  },
  "isi-teampilot": {
+  "date": "",
+  "thumb": "assets/careers-ai-tech.jpg",
   "num": "05",
   "cat": [
    "Internal Innovation",
@@ -292,6 +657,8 @@ window.ESC_CASE_STUDIES = {
   ]
  },
  "myday-workplace": {
+  "date": "",
+  "thumb": "assets/loc-office-workspace.jpg",
   "num": "06",
   "cat": [
    "Internal Innovation",
@@ -349,6 +716,8 @@ window.ESC_CASE_STUDIES = {
   ]
  },
  "dualcode-sap-assist": {
+  "date": "",
+  "thumb": "assets/sap.jpg",
   "num": "07",
   "cat": [
    "Internal Innovation",
@@ -408,6 +777,8 @@ window.ESC_CASE_STUDIES = {
   ]
  },
  "multilingual-translator": {
+  "date": "",
+  "thumb": "assets/careers-german-class.jpg",
   "num": "08",
   "cat": [
    "Internal Innovation",
@@ -462,6 +833,8 @@ window.ESC_CASE_STUDIES = {
   ]
  },
  "pv-price-research": {
+  "date": "",
+  "thumb": "assets/case-study-pv-price-research-thumb.jpg",
   "num": "09",
   "cat": [
    "Market Research & Automation",
@@ -520,6 +893,8 @@ window.ESC_CASE_STUDIES = {
   ]
  },
  "leave-management": {
+  "date": "",
+  "thumb": "assets/case-study-leave-management-thumb.jpg",
   "num": "10",
   "cat": [
    "Internal Innovation – Parent Company",
@@ -584,6 +959,8 @@ window.ESC_CASE_STUDIES = {
   ]
  },
  "celebration-messages": {
+  "date": "",
+  "thumb": "assets/case-study-celebration-messages-thumb.jpg",
   "num": "11",
   "cat": [
    "Internal Innovation",
