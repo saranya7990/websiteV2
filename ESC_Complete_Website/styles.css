@@ -3623,3 +3623,25 @@ a.card-text-link{text-decoration:none}
   .benefits-panel .benefit-card-eq .benefit-icon-eq svg,.benefits-panel .benefit-card-eq:hover .benefit-icon-eq svg{transition:none!important;transform:none!important}
   .benefits-panel .benefit-card-eq:hover rect,.benefits-panel .benefit-card-eq:hover .benefit-check{animation:none!important}
 }
+
+/* Imprint page */
+.imp-main{background:#fff}
+.imp-wrap{max-width:1180px;margin:0 auto;padding:clamp(32px,4vw,52px) 24px clamp(56px,6vw,80px)}
+.imp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.imp-block{padding:clamp(22px,2.6vw,30px);border:1px solid #e6e8ec;border-radius:14px;background:#fff;color:#2f3640}
+.imp-full{grid-column:1 / -1}
+.imp-block h2{margin:0 0 14px;font-size:clamp(19px,1.8vw,22px);line-height:1.3;font-weight:800;color:var(--maroon)}
+.imp-block p{margin:0 0 12px;font-size:15px;line-height:1.7;color:#2f3640}
+.imp-block p:last-child{margin-bottom:0}
+.imp-block a{color:var(--maroon);font-weight:600;text-decoration:none}
+.imp-block a:hover{text-decoration:underline;text-underline-offset:2px}
+.imp-dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 18px;margin:0;font-size:15px;line-height:1.6}
+.imp-dl dt{font-weight:700;color:#1f2733}
+.imp-dl dd{margin:0;color:#2f3640;overflow-wrap:anywhere}
+.imp-address + .imp-dl{padding-top:12px;border-top:1px solid #eef0f3}
+.imp-credits{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.imp-credits li{padding:16px 18px;border:1px solid #eef0f3;border-left:3px solid var(--maroon);border-radius:10px;background:#fafafb}
+.imp-credits strong{display:block;margin-bottom:6px;font-size:15px;color:#1f2733}
+.imp-credits p{font-size:14px;line-height:1.6}
+@media (max-width:860px){.imp-grid,.imp-credits{grid-template-columns:1fr}}
+@media (max-width:520px){.imp-wrap{padding-left:16px;padding-right:16px}.imp-dl{grid-template-columns:1fr;gap:0}.imp-dl dd{margin-bottom:8px}}

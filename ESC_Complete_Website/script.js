@@ -33,13 +33,17 @@ document.querySelectorAll("[data-article]").forEach(b=>b.addEventListener("click
 document.getElementById("contactForm")?.addEventListener("submit",e=>{e.preventDefault();let d=new FormData(e.target),subject=encodeURIComponent("ESC website enquiry from "+d.get("company")),body=encodeURIComponent("Name: "+d.get("name")+"\nEmail: "+d.get("email")+"\nCompany: "+d.get("company")+"\n\n"+d.get("message"));window.location.href="mailto:ceo@esc-ind.com?subject="+subject+"&body="+body});
 document.getElementById("menu").addEventListener("click",()=>document.querySelector(".navrow nav").classList.toggle("open"));document.querySelectorAll(".navrow nav a").forEach(a=>a.addEventListener("click",()=>document.querySelector(".navrow nav").classList.remove("open")));
 document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("[data-lang]").forEach(x=>x.classList.toggle("chosen",x===b));document.documentElement.lang=b.dataset.lang;document.querySelectorAll("[data-en][data-de]").forEach(x=>x.innerHTML=x.dataset[b.dataset.lang])}));document.getElementById("year").textContent=new Date().getFullYear();
-// Statistics: count up from 0 once, when the section first scrolls into view
+// Statistics: count up from 0 every time the section scrolls into view; reset once it has fully left
 (()=>{const nums=[...document.querySelectorAll(".stats [data-count]")];if(!nums.length)return;
 const show=(el,v)=>{el.textContent=v+"+"};
 const finish=()=>nums.forEach(el=>show(el,+el.dataset.count));
 if(!("IntersectionObserver" in window)||window.matchMedia("(prefers-reduced-motion: reduce)").matches){finish();return}
-const run=()=>{const t0=performance.now(),dur=2000;const step=now=>{const p=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-p,3);nums.forEach(el=>show(el,Math.round(+el.dataset.count*e)));if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
-const io=new IntersectionObserver(entries=>{if(entries.some(en=>en.isIntersecting)){io.disconnect();run()}},{threshold:.4});
+let raf=0,active=false;
+const stop=()=>{if(raf){cancelAnimationFrame(raf);raf=0}};
+const reset=()=>{stop();nums.forEach(el=>show(el,0))};
+const run=()=>{stop();let t0=null;const dur=1800;const step=now=>{if(t0===null)t0=now;const p=Math.max(0,Math.min(1,(now-t0)/dur)),e=1-Math.pow(1-p,3);nums.forEach(el=>show(el,Math.round(+el.dataset.count*e)));raf=p<1?requestAnimationFrame(step):0};raf=requestAnimationFrame(step)};
+// start when 40% is visible; reset only when the section is completely out of view (no flicker at the edge)
+const io=new IntersectionObserver(entries=>{entries.forEach(en=>{if(en.isIntersecting&&en.intersectionRatio>=.4){if(!active){active=true;run()}}else if(!en.isIntersecting){if(active){active=false;reset()}}})},{threshold:[0,.4]});
 io.observe(nums[0].closest(".stats"))})();
 
 // Home "Latest from ESC": duplicate the cards once so the right-to-left scroll loops without a gap.
