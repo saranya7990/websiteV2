@@ -50,7 +50,6 @@
     return;
   }
   var tech = '<ul class="tl-chips">' + c.tech.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
-  var pending = c.status[0] === 'To be confirmed';
 
   document.getElementById('csBody').innerHTML =
     '<div class="tl-detail-main">' +
@@ -65,7 +64,6 @@
       '<dl>' +
         '<div>' + bi('dt', ['Category', 'Kategorie']) + bi('dd', c.cat) + '</div>' +
         '<div>' + bi('dt', ['Technologies used', 'Eingesetzte Technologien']) + '<dd>' + tech + '</dd></div>' +
-        '<div>' + bi('dt', ['Project status', 'Projektstatus']) + bi('dd', c.status, pending ? 'is-placeholder' : '') + '</div>' +
       '</dl>' +
     '</aside>';
 })();

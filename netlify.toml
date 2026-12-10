@@ -1,2 +1,13 @@
 [build]
   publish = "ESC_Complete_Website"
+
+# News & Insights article pages: one template (article.html) serves every clean article URL
+[[redirects]]
+  from = "/news/*"
+  to = "/article.html"
+  status = 200
+
+[[redirects]]
+  from = "/insights/*"
+  to = "/article.html"
+  status = 200

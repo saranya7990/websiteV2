@@ -4,7 +4,7 @@
 // Case study status values marked "To be confirmed" still need confirming by ESC.
 window.ESC_RD_PROJECTS = {
  "stadtwerke-assistant": {
-  "date": "",
+  "date": "2026-10",
   "thumb": "assets/rd-stadtwerke-assistant.jpg",
   "img": "assets/rd-stadtwerke-assistant@2x.jpg",
   "title": [
@@ -74,7 +74,7 @@ window.ESC_RD_PROJECTS = {
   ]
  },
  "ida-document-ai": {
-  "date": "",
+  "date": "2026-10",
   "thumb": "assets/rd-intelligent-doc-ai.jpg",
   "img": "assets/rd-intelligent-doc-ai@2x.jpg",
   "title": [
@@ -109,7 +109,7 @@ window.ESC_RD_PROJECTS = {
   ]
  },
  "utility-bill-processing": {
-  "date": "",
+  "date": "2026-10",
   "thumb": "assets/rd-utility-bill-processing.jpg",
   "img": "assets/rd-utility-bill-processing.jpg",
   "title": [
@@ -144,7 +144,7 @@ window.ESC_RD_PROJECTS = {
   ]
  },
  "grid-stoerungsmanager": {
-  "date": "",
+  "date": "2026-10",
   "thumb": "assets/case-study-grid-management.jpg",
   "img": "assets/case-study-grid-management.jpg",
   "title": [
@@ -179,7 +179,7 @@ window.ESC_RD_PROJECTS = {
   ]
  },
  "zaehlerstandverwaltung": {
-  "date": "",
+  "date": "2026-10",
   "thumb": "assets/case-study-smart-meter.jpg",
   "img": "assets/case-study-smart-meter.jpg",
   "title": [
@@ -214,7 +214,7 @@ window.ESC_RD_PROJECTS = {
   ]
  },
  "netzwaechter-ai": {
-  "date": "",
+  "date": "2026-10",
   "thumb": "assets/case-study-netzwachter.jpg",
   "img": "assets/case-study-netzwachter.jpg",
   "title": [
@@ -249,7 +249,7 @@ window.ESC_RD_PROJECTS = {
   ]
  },
  "price-forecasting": {
-  "date": "",
+  "date": "2026-10",
   "thumb": "assets/case-study-price-forecasting.jpg",
   "img": "assets/case-study-price-forecasting.jpg",
   "title": [
@@ -284,7 +284,7 @@ window.ESC_RD_PROJECTS = {
   ]
  },
  "smart-meter-portal": {
-  "date": "",
+  "date": "2026-10",
   "thumb": "assets/rd-customer-portal.jpg",
   "img": "assets/rd-customer-portal.jpg",
   "title": [
@@ -319,7 +319,7 @@ window.ESC_RD_PROJECTS = {
   ]
  },
  "spatial-digital-twins": {
-  "date": "",
+  "date": "2026-10",
   "thumb": "assets/case-study-digital-twin.jpg",
   "img": "assets/case-study-digital-twin.jpg",
   "title": [
@@ -357,7 +357,7 @@ window.ESC_RD_PROJECTS = {
 
 window.ESC_CASE_STUDIES = {
  "it-service-app": {
-  "date": "",
+  "date": "2025-06",
   "thumb": "assets/service-appdev.jpg",
   "num": "01",
   "cat": [
@@ -417,7 +417,7 @@ window.ESC_CASE_STUDIES = {
   ]
  },
  "hcm-rpa": {
-  "date": "",
+  "date": "2025-06",
   "thumb": "assets/career-team-reference.jpg",
   "num": "02",
   "cat": [
@@ -478,7 +478,7 @@ window.ESC_CASE_STUDIES = {
   ]
  },
  "bi-global-reporting": {
-  "date": "",
+  "date": "2025-06",
   "thumb": "assets/case-study-price-forecasting.jpg",
   "num": "03",
   "cat": [
@@ -537,7 +537,7 @@ window.ESC_CASE_STUDIES = {
   ]
  },
  "automation-qa": {
-  "date": "",
+  "date": "2025-06",
   "thumb": "assets/case-study-meter-validation.jpg",
   "num": "04",
   "cat": [
@@ -597,7 +597,7 @@ window.ESC_CASE_STUDIES = {
   ]
  },
  "isi-teampilot": {
-  "date": "",
+  "date": "2025-06",
   "thumb": "assets/careers-ai-tech.jpg",
   "num": "05",
   "cat": [
@@ -657,7 +657,7 @@ window.ESC_CASE_STUDIES = {
   ]
  },
  "myday-workplace": {
-  "date": "",
+  "date": "2025-06",
   "thumb": "assets/loc-office-workspace.jpg",
   "num": "06",
   "cat": [
@@ -716,7 +716,7 @@ window.ESC_CASE_STUDIES = {
   ]
  },
  "dualcode-sap-assist": {
-  "date": "",
+  "date": "2025-06",
   "thumb": "assets/sap.jpg",
   "num": "07",
   "cat": [
@@ -777,7 +777,7 @@ window.ESC_CASE_STUDIES = {
   ]
  },
  "multilingual-translator": {
-  "date": "",
+  "date": "2025-06",
   "thumb": "assets/careers-german-class.jpg",
   "num": "08",
   "cat": [
@@ -833,7 +833,7 @@ window.ESC_CASE_STUDIES = {
   ]
  },
  "pv-price-research": {
-  "date": "",
+  "date": "2026-10",
   "thumb": "assets/case-study-pv-price-research-thumb.jpg",
   "num": "09",
   "cat": [
@@ -893,7 +893,7 @@ window.ESC_CASE_STUDIES = {
   ]
  },
  "leave-management": {
-  "date": "",
+  "date": "2026-10",
   "thumb": "assets/case-study-leave-management-thumb.jpg",
   "num": "10",
   "cat": [
@@ -959,7 +959,7 @@ window.ESC_CASE_STUDIES = {
   ]
  },
  "celebration-messages": {
-  "date": "",
+  "date": "2026-10",
   "thumb": "assets/case-study-celebration-messages-thumb.jpg",
   "num": "11",
   "cat": [

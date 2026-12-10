@@ -1,4 +1,4 @@
-// Office photo gallery lightbox (Our Locations page)
+// Office photo gallery lightbox (Our Location page)
 (function () {
   var box = document.getElementById('locLightbox');
   if (!box) return;
