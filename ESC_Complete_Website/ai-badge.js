@@ -6,7 +6,7 @@
     'careers-ai-tech.jpg', 'careers-culture.jpg', 'careers-german-class.jpg', 'careers-germany.jpg', 'careers-hero.jpg',
     'case-study-digital-twin.jpg', 'case-study-grid-management.jpg', 'case-study-meter-validation.jpg',
     'case-study-netzwachter.jpg', 'case-study-price-forecasting.jpg', 'case-study-smart-meter.jpg',
-    'life-ai-professional-learning.jpg', 'life-ai-skill-development.jpg',
+    'life-ai-professional-learning.jpg', 'life-ai-skill-development.jpg', 'news-indo-german-collaboration.jpg',
     'Team.png', 'New Video.mp4'
   ];
   var LABEL = { en: 'AI-Generated', de: 'KI-generiert' };
