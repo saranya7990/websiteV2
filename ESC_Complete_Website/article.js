@@ -17,9 +17,16 @@
   // Supporting images taken from existing site assets (only where a real, matching image exists)
   const SUPPORTING = {
     iso27001: {
-      src: "/assets/iso-27001-certificate.png",
-      en: "ESC Utility Services' ISO/IEC 27001:2022 certificate",
-      de: "ISO/IEC 27001:2022-Zertifikat der ESC Utility Services"
+      src: "/assets/ISMS.jpg",
+      en: "The ESC team with the ISO/IEC 27001:2022 certificate",
+      de: "Das ESC-Team mit dem ISO/IEC 27001:2022-Zertifikat",
+      // right-hand column: the full certificate, shown uncropped; click to enlarge
+      side: {
+        src: "/assets/iso-27001-certificate.png",
+        en: "ESC Utility Services' ISO/IEC 27001:2022 certificate",
+        de: "ISO/IEC 27001:2022-Zertifikat der ESC Utility Services",
+        zoom: true
+      }
     }
   };
 
@@ -108,17 +115,58 @@
     const sup = SUPPORTING[currentId] || (a.figure && { src: asset(a.figure.src), en: a.figure.en, de: a.figure.de });
     if (sup) {
       // supporting image goes before the closing section (or at the end if the article has no sections)
-      const fig = `<figure class="art-figure"><img src="${esc(sup.src)}" alt="${esc(sup[lang()])}" loading="lazy" /><figcaption>${esc(sup[lang()])}</figcaption></figure>`;
+      const fig = sup.zoom
+        ? `<figure class="art-figure art-figure-doc"><button type="button" class="art-zoom" data-zoom-src="${esc(sup.src)}" aria-label="${de ? "Zertifikat vergrößert anzeigen" : "View certificate enlarged"}"><img src="${esc(sup.src)}" alt="${esc(sup[lang()])}" loading="lazy" /><span class="art-zoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35M11 8v6M8 11h6"/></svg>${de ? "Zum Vergrößern klicken" : "Click to enlarge"}</span></button><figcaption>${esc(sup[lang()])}</figcaption></figure>`
+        : `<figure class="art-figure"><img src="${esc(sup.src)}" alt="${esc(sup[lang()])}" loading="lazy" /><figcaption>${esc(sup[lang()])}</figcaption></figure>`;
       const last = body.lastIndexOf("<h2>");
       body = last > 0 ? body.slice(0, last) + fig + body.slice(last) : body + fig;
     }
     $("artBody").innerHTML = body;
 
     $("artSide").hidden = false;
-    $("artSide").innerHTML = `<figure class="art-side-figure"><img src="${esc(asset(a.image))}" alt="${esc(title)}" /></figure>`;
+    const side = sup && sup.side;
+    $("artSide").innerHTML = side && side.zoom
+      ? `<figure class="art-side-figure art-side-doc"><button type="button" class="art-zoom" data-zoom-src="${esc(side.src)}" aria-label="${de ? "Zertifikat vergrößert anzeigen" : "View certificate enlarged"}"><img src="${esc(side.src)}" alt="${esc(side[lang()])}" /><span class="art-zoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35M11 8v6M8 11h6"/></svg>${de ? "Zum Vergrößern klicken" : "Click to enlarge"}</span></button></figure>`
+      : `<figure class="art-side-figure"><img src="${esc(asset(a.image))}" alt="${esc(title)}" /></figure>`;
 
     setMeta();
   }
+
+  // --- enlarged view for zoomable figures (certificate) ---
+  let lightbox = null, lastFocus = null;
+  function closeZoom() {
+    if (!lightbox || lightbox.hidden) return;
+    lightbox.hidden = true;
+    document.body.classList.remove("art-lightbox-open");
+    if (lastFocus) lastFocus.focus();
+  }
+  function openZoom(src, alt) {
+    const de = lang() === "de";
+    if (!lightbox) {
+      lightbox = document.createElement("div");
+      lightbox.className = "art-lightbox";
+      lightbox.setAttribute("role", "dialog");
+      lightbox.setAttribute("aria-modal", "true");
+      lightbox.innerHTML = '<button type="button" class="art-lightbox-close"><span aria-hidden="true">&times;</span></button><div class="art-lightbox-stage"><img alt="" /></div>';
+      document.body.appendChild(lightbox);
+      lightbox.addEventListener("click", e => { if (!e.target.closest("img")) closeZoom(); });
+      document.addEventListener("keydown", e => { if (e.key === "Escape") closeZoom(); });
+    }
+    const img = lightbox.querySelector("img");
+    img.src = src; img.alt = alt;
+    lightbox.setAttribute("aria-label", alt);
+    lightbox.querySelector(".art-lightbox-close").setAttribute("aria-label", de ? "Schließen" : "Close");
+    lastFocus = document.activeElement;
+    lightbox.hidden = false;
+    document.body.classList.add("art-lightbox-open");
+    lightbox.querySelector(".art-lightbox-close").focus();
+  }
+  document.addEventListener("click", e => {
+    const btn = e.target.closest(".art-zoom");
+    if (!btn) return;
+    const img = btn.querySelector("img");
+    openZoom(btn.dataset.zoomSrc, img ? img.alt : "");
+  });
 
   // --- language switch (same behaviour as the other pages) ---
   const langButtons = document.querySelectorAll("[data-lang]");
